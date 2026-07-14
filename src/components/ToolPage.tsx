@@ -21,6 +21,8 @@ export default function ToolPage({ tool, processFn, outputFilename, options }: T
   const [status, setStatus] = useState<Status>("idle");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
+  const [originalSize, setOriginalSize] = useState(0);
+  const [outputSize, setOutputSize] = useState(0);
   const [optionValues, setOptionValues] = useState<Record<string, string>>(
     options?.reduce((acc, o) => ({ ...acc, [o.name]: o.defaultValue || "" }), {}) || {}
   );
@@ -30,16 +32,31 @@ export default function ToolPage({ tool, processFn, outputFilename, options }: T
     setStatus("processing");
     setProgress(0);
     setError("");
+    setOriginalSize(0);
+    setOutputSize(0);
 
     try {
+      const totalOrigSize = files.reduce((sum, f) => sum + f.size, 0);
+      setOriginalSize(totalOrigSize);
+
+      const mappedOptions: Record<string, string> = {};
+      for (const [key, val] of Object.entries(optionValues)) {
+        if (val.includes("—")) {
+          mappedOptions[key] = val.split("—")[0].trim().toLowerCase();
+        } else {
+          mappedOptions[key] = val;
+        }
+      }
+
       const pInterval = setInterval(() => {
         setProgress((p) => Math.min(p + 10, 90));
       }, 200);
 
-      const blob = await processFn(files, optionValues);
+      const blob = await processFn(files, mappedOptions);
 
       clearInterval(pInterval);
       setProgress(100);
+      setOutputSize(blob.size);
       setStatus("done");
 
       const ext = outputFilename?.split(".").pop() || "pdf";
@@ -134,7 +151,29 @@ export default function ToolPage({ tool, processFn, outputFilename, options }: T
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-semibold mb-2">All done!</h3>
-          <p className="text-muted-foreground mb-6">Your file has been downloaded.</p>
+          <p className="text-muted-foreground mb-2">Your file has been downloaded.</p>
+
+          {originalSize > 0 && outputSize > 0 && (
+            <div className="bg-muted rounded-2xl p-5 max-w-sm mx-auto mb-6 space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Original size</span>
+                <span className="font-medium">{formatFileSize(originalSize)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Compressed size</span>
+                <span className="font-medium">{formatFileSize(outputSize)}</span>
+              </div>
+              <div className="border-t border-border pt-2 flex justify-between text-sm">
+                <span className="text-muted-foreground">Saved</span>
+                <span className={`font-semibold ${outputSize < originalSize ? "text-emerald-600" : "text-amber-600"}`}>
+                  {originalSize > outputSize
+                    ? `${Math.round(((originalSize - outputSize) / originalSize) * 100)}%`
+                    : "Already optimal"}
+                </span>
+              </div>
+            </div>
+          )}
+
           <button
             onClick={reset}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-muted text-foreground font-medium text-sm hover:bg-muted/80 transition-colors"

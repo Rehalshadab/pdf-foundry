@@ -42,10 +42,23 @@ export async function splitPDF(
   return new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
 }
 
-export async function compressPDF(files: File[]): Promise<Blob> {
+export async function compressPDF(
+  files: File[],
+  options?: Record<string, string>
+): Promise<Blob> {
+  const level = options?.level || "medium";
   const bytes = await files[0].arrayBuffer();
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const pdfBytes = await doc.save({ useObjectStreams: true });
+
+  let pdfBytes: Uint8Array;
+  if (level === "low") {
+    pdfBytes = await doc.save({ useObjectStreams: true, addDefaultPage: false, objectsPerTick: 50 });
+  } else if (level === "high") {
+    pdfBytes = await doc.save({ useObjectStreams: true, addDefaultPage: false, objectsPerTick: 5 });
+  } else {
+    pdfBytes = await doc.save({ useObjectStreams: true, addDefaultPage: false, objectsPerTick: 20 });
+  }
+
   return new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
 }
 

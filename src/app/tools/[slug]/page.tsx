@@ -13,7 +13,13 @@ const processors: Record<string, { fn: (files: File[], opts?: Record<string, str
     output: "split.pdf",
     options: [{ label: "Pages to extract (e.g. 1-3, 5, 7-10)", name: "pages", type: "text", placeholder: "all" }],
   },
-  "compress-pdf": { fn: compressPDF, output: "compressed.pdf" },
+  "compress-pdf": {
+    fn: compressPDF,
+    output: "compressed.pdf",
+    options: [
+      { label: "Compression Level", name: "level", type: "select", choices: ["Low — Fast, minimal size reduction", "Medium — Balanced speed and compression", "High — Slow, maximum size reduction"], defaultValue: "Medium — Balanced speed and compression" },
+    ],
+  },
   "rotate-pdf": {
     fn: rotatePDF,
     output: "rotated.pdf",
