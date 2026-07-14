@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pdfixo - Every PDF Tool You Need | Free, Fast & Secure",
     description: "Free online PDF tools. Merge, split, compress, convert, and protect PDFs. No uploads — everything stays private.",
-    url: "https://pdftool.sbs",
+    url: "https://pdfixo.com",
     siteName: "Pdfixo",
     type: "website",
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Pdfixo - Every PDF Tool You Need",
     description: "Free online PDF tools. Merge, split, compress, convert, and protect PDFs.",
   },
-  metadataBase: new URL("https://pdftool.sbs"),
+  metadataBase: new URL("https://pdfixo.com"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@context": "https://schema.org",
               "@type": "WebApplication",
               name: "Pdfixo",
-              url: "https://pdftool.sbs",
+              url: "https://pdfixo.com",
               description: "Free online PDF tools: merge, split, compress, convert, protect, and more.",
               applicationCategory: "Utility",
               operatingSystem: "All",

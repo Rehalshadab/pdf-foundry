@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://pdftool.sbs";
+const BASE_URL = "https://pdfixo.com";
 
 const tools = [
   "merge-pdf", "split-pdf", "compress-pdf", "pdf-to-word", "word-to-pdf",
