@@ -168,16 +168,6 @@ export const tools: ToolConfig[] = [
     ],
   },
   {
-    slug: "word-to-pdf",
-    name: "Word to PDF",
-    description: "Convert Word document (.docx) to PDF.",
-    icon: "FileOutput",
-    color: "bg-blue-700",
-    accept: ".docx",
-    multiple: false,
-    category: "convert",
-  },
-  {
     slug: "rotate-pdf",
     name: "Rotate PDF",
     description: "Rotate all pages to any orientation.",
